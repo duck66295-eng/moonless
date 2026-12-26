@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/overpass.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --night: #000;
+  --star: #fff;
+  --dim: rgb(255 255 255 / .68);
+  --line: rgb(255 255 255 / .24);
+  --sodium: #ff9d1e; /* only ever used for something that is switched on */
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(6rem, 14vw, 12rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--star);
+  font: 400 1.125rem/1.55 "Overpass", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ol { margin: 0; padding: 0; }
+ol { list-style: none; }
+h1, h2 { font-weight: 300; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.1; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--sodium); }
+:focus-visible { outline: 2px solid var(--sodium); outline-offset: 4px; }
+
+.skip { position: absolute; left: var(--pad); top: -5rem; z-index: 5; padding: .5rem 1rem; background: var(--star); color: var(--night); }
+.skip:focus { top: 1rem; }
+
+/* A row of 24 streetlights. --on says how many are lit, counted from the left. */
+.lamps { --on: 24; position: relative; height: 3rem; }
+.lamps::before, .lamps::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--shape) 0 100% / calc(100% / 24) 100% repeat-x;
+  mask: var(--shape) 0 100% / calc(100% / 24) 100% repeat-x;
+}
+.lamps::before {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 48' preserveAspectRatio='xMidYMax meet'%3E%3Cpath d='M12 17v31' stroke='%23000' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='11' r='5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  background: rgb(255 255 255 / .42);
+}
+.lamps::after {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 48' preserveAspectRatio='xMidYMax meet'%3E%3Ccircle cx='12' cy='11' r='6'/%3E%3C/svg%3E");
+  background: var(--sodium);
+  clip-path: inset(0 calc(100% - 100% * var(--on) / 24) 0 0);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.75rem var(--pad) 1.75rem;
+}
+#sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+.bar a { display: inline-block; padding: .5rem 0; text-decoration: none; }
+.name { font-weight: 700; }
+.pitch { margin-top: clamp(3rem, 11vh, 7.5rem); max-width: 46rem; }
+h1 { font-size: clamp(2.9rem, 7.6vw, 6.75rem); line-height: .98; letter-spacing: -.04em; font-weight: 200; }
+.pitch p { margin-top: 1.75rem; max-width: 27rem; font-size: 1.25rem; line-height: 1.5; }
+.street { margin-top: auto; padding-top: 14rem; }
+
+/* The slider sits on the ground line, so its thumb lines up with the last lit lamp. */
+#dimmer {
+  --thumb: 2rem;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: calc(100% + var(--thumb));
+  height: 2.75rem;
+  margin: calc(var(--thumb) * -.5 - .375rem) calc(var(--thumb) * -.5) 0;
+  background: linear-gradient(var(--line), var(--line)) center / calc(100% - var(--thumb)) 1px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#dimmer:active { cursor: grabbing; }
+#dimmer:focus-visible { outline: none; }
+#dimmer::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb); height: var(--thumb);
+  border: 0; border-radius: 50%;
+  background: var(--star) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m12.5 11-5 5 5 5M19.5 11l5 5-5 5'/%3E%3C/svg%3E") center / contain;
+}
+#dimmer::-moz-range-thumb {
+  width: var(--thumb); height: var(--thumb);
+  border: 0; border-radius: 50%;
+  background: var(--star) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m12.5 11-5 5 5 5M19.5 11l5 5-5 5'/%3E%3C/svg%3E") center / contain;
+}
+#dimmer:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--sodium); outline-offset: 4px; }
+#dimmer:focus-visible::-moz-range-thumb { outline: 2px solid var(--sodium); outline-offset: 4px; }
+.readout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; font-variant-numeric: tabular-nums; }
+.readout p:first-child { color: var(--dim); }
+
+/* Sections */
+main section { padding: var(--gap) var(--pad) 0; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); }
+.cols p { max-width: 25rem; color: var(--dim); }
+.idea h2 { max-width: 15em; }
+.idea .cols { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+
+.hours { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.hours li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  padding-top: 2.25rem;
+  border-bottom: 1px solid var(--line); /* the ground the lamps stand on */
+}
+.hours time { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 200; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding-bottom: 1rem; }
+.hours p { max-width: 24rem; padding-bottom: 1rem; }
+
+.nights-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; }
+button {
+  font: inherit;
+  color: var(--night);
+  background: var(--star);
+  border: 0;
+  border-radius: 99px;
+  padding: .8rem 1.5rem .7rem;
+  cursor: pointer;
+}
+button:hover { background: var(--sodium); }
+.dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.dates time { display: block; font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 200; line-height: 1.1; letter-spacing: -.03em; }
+.dates span { color: var(--dim); }
+.dates span + span { margin-left: .75em; }
+.note { margin-top: 3rem; color: var(--dim); }
+
+footer { padding: var(--gap) var(--pad) 3.5rem; }
+footer .lamps { border-bottom: 1px solid var(--line); }
+footer .cols { margin-top: 2rem; font-size: 1rem; }
+footer .cols p:last-child { justify-self: end; }
+
+@media (max-width: 52rem) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hours li { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .hours li { align-items: start; }
+  .hours time { padding-bottom: .75rem; }
+  .hours p { padding-bottom: .75rem; }
+  .hours .lamps { grid-column: 1 / -1; }
+  .dates span { display: block; }
+  .dates span + span { margin-left: 0; }
+  footer .cols p:last-child { justify-self: start; }
+  .lamps { height: 2.25rem; }
+  .pitch { margin-top: clamp(2rem, 7vh, 4rem); }
+  .pitch p { font-size: 1.125rem; }
+}
+@media (max-width: 24rem) {
+  .bar { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonless: once a month, let it get dark</title>
+<meta name="description" content="A concept project: on the night of each new moon, a town switches its streetlights off and looks up.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moonless">
+<meta property="og:description" content="Once a month, let it get dark.">
+<meta property="og:url" content="https://duck66295-eng.github.io/moonless/">
+<meta property="og:image" content="https://duck66295-eng.github.io/moonless/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of streetlights, half of them off, with stars showing above the dark half.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="stars.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#idea">Skip to the idea</a>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <div class="bar">
+    <a class="name" href="#top" id="top">Moonless</a>
+    <a class="next" href="#nights">Next night: <span id="next">see the dates</span></a>
+  </div>
+
+  <div class="pitch">
+    <h1>Once a month, let&nbsp;it&nbsp;get&nbsp;dark.</h1>
+    <p>Moonless is an idea for small towns. On the night of each new moon, switch the streetlights off and look up.</p>
+  </div>
+
+  <div class="street">
+    <div class="lamps" id="lamps" style="--on:24"></div>
+    <input id="dimmer" type="range" min="0" max="24" step="1" value="24" aria-label="Streetlights switched on" aria-describedby="hint">
+    <div class="readout">
+      <p id="hint">Drag to switch the streetlights off</p>
+      <p><span id="lit">24</span> of 24 lit, <span id="seen">0</span> stars in view</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="idea" class="idea">
+    <h2>The stars are still up there. We just&nbsp;left the lights on.</h2>
+    <div class="cols">
+      <p>Far from any town, thousands of stars are bright enough to see without a telescope. Under streetlights, most of them are lost in the glow.</p>
+      <p>The moon washes them out too, and nobody can switch that off. But at new moon it rises and sets with the sun, so the night is as dark as it gets.</p>
+      <p>The one colour on this page is the orange of old sodium streetlights. Wherever you see it, something is still switched on.</p>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-h">
+    <h2 id="night-h">How a winter night would run</h2>
+    <ol class="hours">
+      <li><time>21:00</time><p>Shop signs and floodlights go off.</p><div class="lamps" style="--on:18"></div></li>
+      <li><time>22:00</time><p>Side streets go dark. Main roads dim.</p><div class="lamps" style="--on:8"></div></li>
+      <li><time>23:00</time><p>Hospitals, crossings and stairways stay lit. Everything else is off.</p><div class="lamps" style="--on:3"></div></li>
+      <li><time>05:00</time><p>The lights come back before the first commute.</p><div class="lamps" style="--on:24"></div></li>
+    </ol>
+  </section>
+
+  <section id="nights" class="nights" aria-labelledby="nights-h">
+    <div class="nights-head">
+      <h2 id="nights-h">The next six moonless nights</h2>
+      <button id="ics" type="button" hidden>Add all six to a calendar</button>
+    </div>
+    <ol id="dates" class="dates"></ol>
+    <noscript><p>The dates are worked out in your browser, so this list needs JavaScript.</p></noscript>
+    <p class="note">Each date is the evening closest to the new moon in your time zone.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="lamps" style="--on:24"></div>
+  <div class="cols">
+    <p>Moonless is a concept project. No town has signed up.</p>
+    <p>The sky at the top is real: <span id="count">8,404</span> stars from the Yale Bright Star Catalogue, drawn looking south from 50° north at midnight on the next moonless night. How they fade under the lights is a simplified model.</p>
+    <p><a href="#top">Back to the sky</a></p>
+  </div>
+</footer>
+</body>
+</html>
