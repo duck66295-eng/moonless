@@ -62,7 +62,7 @@ a:hover { color: var(--sodium); }
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 1.75rem var(--pad) 1.75rem;
+  padding: 1.75rem var(--pad) 4.75rem;   /* the foot is clear for Netlify's badge */
 }
 #sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
@@ -72,6 +72,7 @@ a:hover { color: var(--sodium); }
 h1 { font-size: clamp(2.9rem, 7.6vw, 6.75rem); line-height: .98; letter-spacing: -.04em; font-weight: 200; }
 .pitch p { margin-top: 1.75rem; max-width: 27rem; font-size: 1.25rem; line-height: 1.5; }
 .street { margin-top: auto; padding-top: 14rem; }
+@media (min-width: 60rem) { .street { padding-top: 4rem; } }
 
 /* The slider sits on the ground line, so its thumb lines up with the last lit lamp. */
 #dimmer {
@@ -140,7 +141,7 @@ button:hover { background: var(--sodium); }
 .dates span + span { margin-left: .75em; }
 .note { margin-top: 3rem; color: var(--dim); }
 
-footer { padding: var(--gap) var(--pad) 3.5rem; }
+footer { padding: var(--gap) var(--pad) 5.5rem; }
 footer .lamps { border-bottom: 1px solid var(--line); }
 footer .cols { margin-top: 2rem; font-size: 1rem; }
 footer .cols p:last-child { justify-self: end; }

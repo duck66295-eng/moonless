@@ -1,6 +1,6 @@
 # Moonless
 
-https://duck66295-eng.github.io/moonless/
+https://moonless-nights.netlify.app/
 
 A concept project: once a month, on the night of the new moon, a town switches its streetlights off and looks up.
 
